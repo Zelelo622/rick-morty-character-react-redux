@@ -1,11 +1,19 @@
-import { ReactElement, useState } from "react";
+import { ReactElement, useCallback, useState } from "react";
 import Spinner from "../components/Spinner/Spinner";
 import CharacterCard from "../components/CharacterCard/CharacterCard";
-import { useGetAllCharactersQuery } from "../api/gamesApi";
+import { useGetAllCharactersQuery } from "../api/characterApi";
+import SearchBar from "../components/SearchBar/SearchBar";
 
 const Home = (): ReactElement => {
   const [page, setPage] = useState(1);
-  const { data, isLoading } = useGetAllCharactersQuery(page);
+  const [search, setSearch] = useState("");
+  const { data, isLoading } = useGetAllCharactersQuery({ page, name: search });
+
+  const handleSearch = useCallback((query: string) => {
+    console.log("message");
+    setPage(1);
+    setSearch(query);
+  }, []);
 
   const handlePrev = () => {
     if (data?.info.pages) {
@@ -32,6 +40,7 @@ const Home = (): ReactElement => {
 
   return (
     <div className="flex flex-col">
+      <SearchBar onSearch={handleSearch} />
       <div className="flex flex-wrap gap-5 pb-10">
         {data.results.map((character) => (
           <CharacterCard key={character.id} character={character} />

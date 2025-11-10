@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { characterApi } from "../api/gamesApi";
+import { characterApi } from "../api/characterApi";
 import favoritesReducer from "../features/favoritesSlice";
 
 export const store = configureStore({

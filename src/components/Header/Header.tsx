@@ -1,6 +1,6 @@
 import { ReactElement } from "react";
 import { NavLink } from "react-router-dom";
-import { useAppSelector } from "../../app/hooks";
+import { useAppSelector } from "../../app/hooksStore";
 
 const Header = (): ReactElement => {
   const countFav = useAppSelector((s) => s.favorites.items.length);

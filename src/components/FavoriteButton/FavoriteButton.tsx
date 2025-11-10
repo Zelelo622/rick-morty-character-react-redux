@@ -1,4 +1,4 @@
-import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { useAppDispatch, useAppSelector } from "../../app/hooksStore";
 import { ICharacterCard } from "../CharacterCard/types";
 import {
   addToFavorites,

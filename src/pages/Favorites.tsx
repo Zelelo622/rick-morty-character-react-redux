@@ -1,5 +1,5 @@
 import { ReactElement } from "react";
-import { useAppSelector } from "../app/hooks";
+import { useAppSelector } from "../app/hooksStore";
 import CharacterCard from "../components/CharacterCard/CharacterCard";
 
 const Favorites = (): ReactElement => {
